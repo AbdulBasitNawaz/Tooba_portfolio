@@ -1,0 +1,296 @@
+.landmarkWrapper {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.gridContainer {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+@media (max-width: 968px) {
+  .gridContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Visualizer SVG Pane */
+.visualizerPane {
+  background-color: #FAF9F6;
+  border-right: 1px solid var(--border-color);
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+@media (max-width: 968px) {
+  .visualizerPane {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 2rem;
+  }
+}
+
+.svgWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* Technical grid backdrop for ML/annotator aesthetic */
+.gridBackdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-size: 25px 25px;
+  background-image: 
+    linear-gradient(to right, rgba(31, 23, 34, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 23, 34, 0.02) 1px, transparent 1px);
+}
+
+.handSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.handSilhouette {
+  fill: rgba(31, 23, 34, 0.015);
+  stroke: rgba(31, 23, 34, 0.035);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.boneLine {
+  stroke: rgba(31, 23, 34, 0.1);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: var(--transition-smooth);
+}
+
+.boneHighlighted {
+  stroke: var(--accent-lavender);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 4px rgba(111, 97, 183, 0.2));
+}
+
+.nodeCircle {
+  fill: var(--bg-card);
+  stroke-width: 2px;
+  transition: var(--transition-smooth);
+}
+
+.nodeWrist {
+  stroke: var(--accent-plum);
+}
+
+.nodeThumb {
+  stroke: var(--accent-pink);
+}
+
+.nodeIndex, .nodeMiddle, .nodeRing, .nodePinky {
+  stroke: var(--accent-lavender);
+}
+
+.nodeActive {
+  r: 6.5px;
+  stroke-width: 2.5px;
+  fill: currentColor;
+}
+
+.hoverTarget {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.nodeText {
+  font-family: var(--font-monospace);
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--text-muted);
+  pointer-events: none;
+  user-select: none;
+  transition: var(--transition-smooth);
+}
+
+.textActive {
+  fill: var(--text-primary);
+  font-weight: 600;
+}
+
+.diagramCaption {
+  text-align: center;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+/* Info Side Pane */
+.infoPane {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .infoPane {
+    padding: 2rem;
+  }
+}
+
+.paneTitle {
+  margin-bottom: 2rem;
+}
+
+.technicalTag {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-plum);
+  letter-spacing: 0.1em;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.paneTitle h3 {
+  font-size: 2.2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.paneTitle p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Interactive list of groups */
+.groupsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.groupCard {
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--bg-card);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.groupCard:hover, .groupCardActive {
+  border-color: var(--border-color-dark);
+  background-color: var(--bg-secondary);
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.colorDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.groupHeader h4 {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.groupDesc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding-left: 1.25rem;
+}
+
+/* Coordinates Details Box */
+.detailsBox {
+  border: 1px dashed var(--border-color-dark);
+  border-radius: 4px;
+  padding: 1.5rem;
+  background-color: rgba(31, 23, 34, 0.01);
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.detailsContent {
+  width: 100%;
+}
+
+.detailsHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.pointIndex {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border-radius: 2px;
+}
+
+.detailsHeader h4 {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.detailsContent p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.coordinatesLabel {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.5rem;
+}
+
+.monoValue {
+  color: var(--accent-plum);
+  font-weight: 500;
+}
+
+.detailsPlaceholder {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 0 1rem;
+}
