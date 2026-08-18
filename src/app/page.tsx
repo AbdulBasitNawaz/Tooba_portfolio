@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 // Editable variables
 const CONTACT_EMAIL = "tooba.nawaz.art@gmail.com"; // Replace with Tooba's actual email if needed
-const HERO_PRIMARY_ART = "/images/artwork-burgundy.jpg"; // Hand gesture study (darker, high-contrast)
+const HERO_PRIMARY_ART = "/images/hero2.jpeg"; // Hand gesture study (updated)
 const HERO_SECONDARY_ART = "/images/artwork-lavender.jpg"; // Sakura study (soft pastel)
 
 export default function Home() {
